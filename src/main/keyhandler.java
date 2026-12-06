@@ -7,6 +7,15 @@ public class keyhandler implements KeyListener {
 	
 	public boolean UpKey, DownKey, LeftKey, RightKey;
 
+	panel panel;
+	
+	
+	public keyhandler(panel panel) {
+		this.panel = panel;
+	}
+	
+	
+	
 	
 	public void keyTyped(KeyEvent e) {
 		
@@ -29,6 +38,15 @@ public class keyhandler implements KeyListener {
 		} 
 		else if(code == KeyEvent.VK_A) {
 			LeftKey = true;
+		}
+		else if(code == KeyEvent.VK_P) {
+			if(panel.GameState == panel.GamePlaying) {
+				panel.GameState = panel.GameStoped;
+			} else if(panel.GameState == panel.GameStoped) {
+				panel.GameState = panel.GamePlaying;
+			}
+				
+			
 		}
 		
 	}

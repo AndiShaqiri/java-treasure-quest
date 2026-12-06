@@ -14,34 +14,35 @@ import main.panel;
 
 public class Player extends Entity {
 	
-	panel panel;
+
 	keyhandler keyh;
 
 	public final int ScreenX;
 	public final int ScreenY;
 	
 	public int KeyNum = 0;
-	int StandCounter = 0;
-	int TimesStill = 0;
-	int TimesStill2 = 0;
-	int FrameNum = 0;
+	
 
 	
 	
 	public Player(panel panel,keyhandler keyh) {
-		this.panel = panel;
+	
+		super(panel);
+		
 		this.keyh = keyh;
 		
 		ScreenX = panel.screenWidth/2 - (panel.TileSize/2);
 		ScreenY = panel.screenHeight/2- (panel.TileSize/2);
 		
+		
+		//CollisonSpace Settings
 		SolidSpace = new Rectangle();
 		SolidSpace.x = 8;
 		SolidSpace.y = 16;
 		 DefaultSolidSpaceX = SolidSpace.x;
 		 DefaultSolidSpaceY = SolidSpace.y;
-		SolidSpace.width = 34;
-		SolidSpace.height = 34;
+		SolidSpace.width = 32;
+		SolidSpace.height = 32;
 		
 		
 		
@@ -49,8 +50,10 @@ public class Player extends Entity {
 		SetImages();
 	}
 	
+	
 	public void setDefaultValues() {
 		
+		//DefaultValues
 		WorldX = panel.TileSize * 24;
 		WorldY =panel.TileSize * 19;
 		speed=4;
@@ -64,7 +67,7 @@ public class Player extends Entity {
 		
 		try {
 			
-			
+			//All player Images
 			left1 = ImageIO.read(getClass().getResourceAsStream("/player/PlayerLeft1.png"));
 			left2 = ImageIO.read(getClass().getResourceAsStream("/player/PlayerLeft2.png"));
 			left3 = ImageIO.read(getClass().getResourceAsStream("/player/PlayerLeft3.png"));
@@ -120,8 +123,9 @@ public class Player extends Entity {
 	
 	public void update() {
 		
-		
+		//If Key pressed
 		if (keyh.UpKey == true||keyh.DownKey== true||keyh.RightKey== true||keyh.LeftKey== true) {
+			
 			
 			if (keyh.UpKey == true) {
 				if (PreviusDirection == "Right"||PreviusDirection == "UpRight") {
@@ -145,6 +149,7 @@ public class Player extends Entity {
 				
 				
 			}
+			
 			if(keyh.DownKey== true) {
 				if (PreviusDirection == "Right"||PreviusDirection == "DownRight") {
 					Direction ="DownRight";
@@ -165,12 +170,14 @@ public class Player extends Entity {
 			
 				
 			}
+			
 			if(keyh.RightKey== true) {
 				Direction ="Right";
 				PreviusDirection = "Right";
 				
 		
 			}
+			
 			if(keyh.LeftKey== true) {
 				Direction ="Left";
 				PreviusDirection = "Left";
@@ -180,11 +187,12 @@ public class Player extends Entity {
 			
 			//Check Tile Collision
 			collisionOn = false;
-			panel.CoCh.checkCollision(this);
+			panel.CoCh.checkTile(this);
+			int EntityIndex = panel.CoCh.checkEntity(this, panel.Npc);
+			EntityUponInpact(EntityIndex);
 			
-			//Check Tile Collision
+			//Check Object Collision
 			int objIndex = panel.CoCh.checkObjectsCollison(this, true);
-			
 			ObjectInteraction(objIndex);
 			
 			
@@ -198,9 +206,12 @@ public class Player extends Entity {
 				case"DownLeft":  WorldY += speed; break;
 				case"Right":  WorldX += speed; break;
 				case"Left":  WorldX -= speed; break;
-				}
+				}	
 			}
-
+			
+			
+			
+			//Sprites 
 			SpriteCounter++;
 			if(SpriteCounter > 7) {
 				if(SpriteNum == 1) {
@@ -232,62 +243,42 @@ public class Player extends Entity {
 	}
 	
 	
-	public void ObjectInteraction(int i) {
+	//Entity Interaction
+	
+	private void EntityUponInpact(int i) {
 		
+	if(i != 999) {
+              
+		panel.GameState = panel.GameDialog;
+	}
+		
+		
+		
+	}
+
+
+	//Object Interaction
 	
-	
+	public void ObjectInteraction(int i) {
 		
 	     if (i != 999) {
 	    	 
-	    		String ObjectName = panel.obj[i].name;
-	    	 
-	    	 switch(ObjectName) {
-	    	 case "Key": 
-	    		 KeyNum++;
-	    		 panel.obj[i]=null;
-	    		 panel.ui.showMessage = "You got a Key!";
-	    		 panel.ui.MessageOn = true;
+	    		
 	    		 
-	    		 panel.PlaySE(1);
-	    		 break;
-	    	 case "Doors": 
-	    		 if(KeyNum > 0) {
-	    			 panel.obj[i]=null;
-	    			 KeyNum--;
-	    			 System.out.println("Keys" + KeyNum);
-	    			 panel.PlaySE(4);
-	    			 panel.ui.showMessage = "Door Opened!";
-		    		 panel.ui.MessageOn = true;
-	    		 } else {
-	    			 panel.ui.showMessage = "Your need a key";
-		    		 panel.ui.MessageOn = true;
-	    		 }
-	    		 break;
-	    	 case "Speed Boots": 
-	    		 speed = 6;
-	    		 panel.obj[i]=null;
-	    		 panel.PlaySE(3);
-	    		 panel.ui.showMessage = "Speed Increased!!";
-	    		 panel.ui.MessageOn = true;
-	    		 break;
-	    	 case "Treasure Chest": 
-	    		 
-	    	     panel.ui.GameEnd = true;
-	    		 
-	    	     panel.StopMusic();
-	    	     panel.PlaySE(2);
-	    	     
-	    		 break;
-	    		 }
 	    	 
 	     }
 		
 	}
 	
 	
+	
+	
+	//Draw Player
     public void draw(Graphics2D g2D) {
     	
     	BufferedImage image = null;
+    	
+    	
     	
     	switch(Direction) {
     	case("Right"):
@@ -478,13 +469,14 @@ public class Player extends Entity {
     		}
     		break; 
     		
+    		
+    		
+    	//If player Still	
     	 case"Still":
     		 if(TimesStill == 0) {
     			 if(TimesStill2 == 0) {
-    				 if (PreviusDirection == "Right"||PreviusDirection == "DownRight") {
-    	 					
+    				 if (PreviusDirection == "Right"||PreviusDirection == "DownRight") {	
     	 					image= right3;
-    	 					
     	 				} 
     	 				if (PreviusDirection == "Left"||PreviusDirection == "DownLeft") {
     	 					image = left3;
@@ -495,11 +487,12 @@ public class Player extends Entity {
     	 				if (PreviusDirection == "UpRight") {
     	 					image = upRight3;
     	 				}
+    	 				
     	 				if(FrameNum >= 30) {
     	 					  TimesStill2 = 10;
     	 		 			  TimesStill++;
-    	 		 				}
-    			 }
+    	 		 	    }
+    			  }
     			 
     			
  				
@@ -509,10 +502,8 @@ public class Player extends Entity {
     			  if(TimesStill == 1) {
     				  
     				
-        			 if (PreviusDirection == "Right"||PreviusDirection == "DownRight") {
-      					
+        			if (PreviusDirection == "Right"||PreviusDirection == "DownRight") { 					
       					image= stillRight;
-      					
       				} 
       				if (PreviusDirection == "Left"||PreviusDirection == "DownLeft") {
       					image = stillLeft;
@@ -526,20 +517,19 @@ public class Player extends Entity {
       				
       				
       				TimesStill2--;
-        		 }
+        		  }
     			  if(TimesStill2 == 0) {
     					TimesStill = 0;
     					 FrameNum= 0;	
-    				}
+    			  }
     			 
     		 }
-    		 
-    		 
-    		
-    		 
+
     		 break;
+    		 
     	} 
-	
+    	
+	//Drawing Player
 	g2D.drawImage(image, ScreenX, ScreenY, panel.TileSize , panel.TileSize ,null);
     	
     

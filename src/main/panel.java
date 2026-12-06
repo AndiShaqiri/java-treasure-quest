@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 
 import javax.swing.JPanel;
 
+import entity.Entity;
 import entity.Player;
 import object.SuperObject;
 import tiles.TilesManager;
@@ -37,11 +38,17 @@ public class panel extends JPanel implements Runnable {
 	public final int maxWorldCol = 50;
 	public final int maxWorldRow = 50;
 	
+	//Game State
+	public int GameState;
+	public int GamePlaying = 1;
+	public int GameStoped = 2;
+	public int GameDialog = 3;
+	
 	
 	
 	
 	public TilesManager tileM = new TilesManager(this);
-	keyhandler keyh = new keyhandler();
+	keyhandler keyh = new keyhandler(this);
 	
 	public AssetSetter aSet = new AssetSetter(this);
 	public CollisionChecker CoCh = new CollisionChecker(this);
@@ -51,11 +58,15 @@ public class panel extends JPanel implements Runnable {
 	
 	public UI ui = new UI(this);
 	
+	
+	//Thread
 	Thread GameThread;
 	
-	//Player and Objects
+	
+	//Player,Npcs and Objects
 	public Player player = new Player(this,keyh);
 	public SuperObject obj[] = new SuperObject[10];
+	public Entity Npc[]= new Entity[10];
 	
 	
 	
@@ -72,21 +83,30 @@ public class panel extends JPanel implements Runnable {
 		
 	}
 	
+	//SetUp game
 	public void SetUpGame() {
 		
 	   aSet.setObjects();
-	   
+
 	   PlayMusic(0);
+	   
+	   aSet.setNpcs();
+	   
+	   GameState = GamePlaying;
 		
 	}
 	
+	
+	//StartingThread
 	public void StartGameThread() {
 		
 	    GameThread = new Thread(this);
 		GameThread.start();
 	}
 
-	@Override
+	
+	
+	
 	
 	
 	//THREAD START
@@ -101,19 +121,23 @@ public class panel extends JPanel implements Runnable {
 		
 		while(GameThread != null) {
 			
-			 CurrentTime = System.nanoTime();
+			CurrentTime = System.nanoTime();
 			
 			delta +=  (CurrentTime - StartTime) / interval;
-			
-			
+
 			StartTime = CurrentTime;
+			
+			
 			
 			if(delta >= 1) {
 				
 				//UPDATE THE INFORMATION
-				update();		
+				update();	
+				
 				//DRAW WITH THE UPDATED INFO
 				repaint();
+				
+				
 				delta--;
 			
 			}
@@ -128,7 +152,21 @@ public class panel extends JPanel implements Runnable {
 	//UPDATE METHOD
 	public void update() {
 		
-		player.update();
+		if(GameState == GamePlaying) {
+			player.update();
+			
+			for(int i = 0; i < 10;i++) {
+				if(Npc[i]!= null) {
+					Npc[i].update();
+				}
+			}
+			
+		} else {
+
+			//Nothing...
+		}
+		
+		
 		
 	}
 	
@@ -152,12 +190,22 @@ public class panel extends JPanel implements Runnable {
 			}
 			
 		}
+	
+		// Player draw
+		player.draw(g2D);
+		
+		
+		for(int i = 0; i < 10 ; i++) {
+			if (Npc[i] != null) {
+				
+				Npc[i].draw(g2D);			
+				}
+		}
+		
+		
 		
 		//Draw UI
 		ui.draw(g2D);
-		
-		// Player draw
-		player.draw(g2D);
 		
 		g2D.dispose();
 		
