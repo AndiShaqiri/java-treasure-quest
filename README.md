@@ -52,3 +52,7 @@ Walk into a key or boots to pick them up. Each locked door costs one key. Reach 
 - `src/tiles/` and `res/`: tile rendering, map data, images, and audio
 
 This is a work in progress. The `main` branch contains the treasure-hunt prototype; `game-con` is a separate development branch.
+
+## Credits
+
+Much of this game was inspired by and built with guidance from **RyiSnow**’s [**How to Make a 2D Game in Java**](https://www.youtube.com/playlist?list=PL_QPQmz5C6WUF-pOQDsbsKbaBZqXj4qSq) tutorial series.
