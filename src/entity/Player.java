@@ -104,8 +104,8 @@ public class Player extends Entity {
 			
 			stillLeft = ImageIO.read(getClass().getResourceAsStream("/player/PlayerStillLeft.png"));
 			stillRight = ImageIO.read(getClass().getResourceAsStream("/player/PlayerStillRight.png"));
-			stillLeftUp = ImageIO.read(getClass().getResourceAsStream("/player/PlayerSitillLeftUp.png"));
-			stillRightUp = ImageIO.read(getClass().getResourceAsStream("/player/PlayerSitillRightUp.png"));
+			stillLeftUp = ImageIO.read(getClass().getResourceAsStream("/player/PLayerSitillLeftUp.png"));
+			stillRightUp = ImageIO.read(getClass().getResourceAsStream("/player/PLayerSitillRightUp.png"));
 			
 			
 			
@@ -259,7 +259,7 @@ public class Player extends Entity {
 	    			 panel.ui.showMessage = "Door Opened!";
 		    		 panel.ui.MessageOn = true;
 	    		 } else {
-	    			 panel.ui.showMessage = "Your need a key";
+	    			 panel.ui.showMessage = "You need a key";
 		    		 panel.ui.MessageOn = true;
 	    		 }
 	    		 break;

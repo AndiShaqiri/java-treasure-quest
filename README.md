@@ -1,2 +1,54 @@
-# Proto
-Prototype of a game
+# Java Treasure Quest
+
+A top-down 2D treasure hunt built with Java Swing. Explore a tile-based world, collect keys to unlock doors, and find the treasure chest. Speed boots help you cross the map faster.
+
+![Gameplay screenshot showing the player, tile map, and key counter](docs/gameplay.png)
+
+## Run on your computer
+
+Install a **JDK 21** and open a terminal in the repository folder. No game engine or external Java libraries are needed.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build.ps1
+java -jar build/java-treasure-quest.jar
+```
+
+If your school or work computer blocks PowerShell scripts, run the same build commands directly:
+
+```powershell
+New-Item -ItemType Directory -Force 'build/classes' | Out-Null
+$javaFiles = (Get-ChildItem -Path src -Recurse -Filter *.java -File).FullName
+javac -encoding UTF-8 -d build/classes $javaFiles
+jar --create --file build/java-treasure-quest.jar --main-class main.Main -C build/classes . -C res .
+java -jar build/java-treasure-quest.jar
+```
+
+**macOS or Linux**
+
+```sh
+sh build.sh
+java -jar build/java-treasure-quest.jar
+```
+
+The JAR includes the maps, sprites, tiles, and sounds. To run from an IDE instead, mark `src` as a source folder and `res` as a resource folder, then run `main.Main`.
+
+## Controls
+
+| Key | Move |
+| --- | --- |
+| W | Up |
+| A | Left |
+| S | Down |
+| D | Right |
+
+Walk into a key or boots to pick them up. Each locked door costs one key. Reach the chest to win.
+
+## Project layout
+
+- `src/main/`: window, game loop, input, collisions, sound, and HUD
+- `src/entity/` and `src/object/`: player movement and interactive objects
+- `src/tiles/` and `res/`: tile rendering, map data, images, and audio
+
+This is a work in progress. The `main` branch contains the treasure-hunt prototype; `game-con` is a separate development branch.

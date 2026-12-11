@@ -1,58 +1,63 @@
 package main;
 
-
+import java.io.IOException;
 import java.net.URL;
-
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
-
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class Sound {
+    private Clip clip;
+    private final String[] paths = {
+        "/sound/2D_game_music.wav",
+        "/sound/classiccoin.wav",
+        "/sound/fanfare.wav",
+        "/sound/powerup.wav",
+        "/sound/unlock.wav"
+    };
 
-	Clip clip;
-	
-	URL url[] = new URL[30];
-	
-	public Sound() {
-		
-		url[0] = getClass().getResource("/sound/2D_game_music.wav");
-		url[1] = getClass().getResource("/sound/classiccoin.wav");
-		url[2] = getClass().getResource("/sound/fanfare.wav");
-		url[3] = getClass().getResource("/sound/powerup.wav");
-		url[4] = getClass().getResource("/sound/unlock.wav");
-		
-	}
-	
-	public void setFiles(int i) {
-		
-		try {
-			AudioInputStream ais = AudioSystem.getAudioInputStream(url[i]);
-			clip = AudioSystem.getClip();
-			clip.open(ais);
-			
-		}catch (Exception e) {		
-			
-		}
-	}
-	
-	public void SoundPlay() {
-		
-		clip.start();
-		
-	}
-	
+    public void setFiles(int i) {
+        SoundEnd();
+        URL resource = getClass().getResource(paths[i]);
+        if (resource == null) {
+            System.err.println("Audio not found: " + paths[i]);
+            return;
+        }
+
+        Clip next = null;
+        try (AudioInputStream audio = AudioSystem.getAudioInputStream(resource)) {
+            next = AudioSystem.getClip();
+            next.open(audio);
+        } catch (IOException | UnsupportedAudioFileException | LineUnavailableException
+                 | IllegalArgumentException | SecurityException ex) {
+            if (next != null) {
+                next.close();
+            }
+            System.err.println("Audio unavailable: " + paths[i] + " (" + ex.getMessage() + ")");
+            return;
+        }
+        clip = next;
+    }
+
+    public void SoundPlay() {
+        if (clip != null) {
+            clip.start();
+        }
+    }
+
     public void SoundLoop() {
-    	
-    	clip.loop(clip.LOOP_CONTINUOUSLY);
-		
-	}
-	
+        if (clip != null) {
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
     public void SoundEnd() {
-		
-    	clip.stop();
-    	
-	}
-	
-	
+        if (clip != null) {
+            clip.stop();
+            clip.close();
+            clip = null;
+        }
+    }
 }

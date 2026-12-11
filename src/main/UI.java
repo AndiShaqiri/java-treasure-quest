@@ -21,8 +21,8 @@ public class UI {
 	public UI(panel panel) {
 		
 		this.panel =panel;	
-		font_ariel40 = new Font("Ariel",Font.PLAIN,40);	
-		font_ariel80 = new Font("Ariel",Font.BOLD,80);	
+		font_ariel40 = new Font("SansSerif",Font.PLAIN,40);	
+		font_ariel80 = new Font("SansSerif",Font.BOLD,80);	
 		OBJ_Key key = new OBJ_Key();
 		KeyImage = key.Image;
 		
@@ -44,7 +44,7 @@ public class UI {
 			
 			g2D.setFont(font_ariel40);
 			
-		    Endtext ="You found the Tresure";
+		    Endtext ="You found the treasure!";
 			
 			StringWidth = (int) g2D.getFontMetrics().getStringBounds(Endtext, g2D).getWidth();
 			
