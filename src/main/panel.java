@@ -46,8 +46,7 @@ public class panel extends JPanel implements Runnable {
 	public AssetSetter aSet = new AssetSetter(this);
 	public CollisionChecker CoCh = new CollisionChecker(this);
 	
-	Sound se = new Sound();
-	Sound music = new Sound();
+	private final Sound sound = new Sound();
 	
 	public UI ui = new UI(this);
 	
@@ -76,7 +75,7 @@ public class panel extends JPanel implements Runnable {
 		
 	   aSet.setObjects();
 	   
-	   PlayMusic(0);
+	   sound.play(Sound.Cue.MUSIC);
 		
 	}
 	
@@ -163,25 +162,13 @@ public class panel extends JPanel implements Runnable {
 		
 	}
 	
-	public void PlayMusic(int i) {
-		
-		music.setFiles(i);
-       music.SoundPlay();
-       music.SoundLoop();
-		
+	public void StopMusic() {
+		sound.stop(Sound.Cue.MUSIC);
 	}
-	
-   public void StopMusic() {
-		
-		music.SoundEnd();
-		
+
+	public void PlaySE(Sound.Cue cue) {
+		sound.play(cue);
 	}
-   public void PlaySE(int i) {
-	
-	   se.setFiles(i);
-	   se.SoundPlay();
-	
-    }
 
 }
 

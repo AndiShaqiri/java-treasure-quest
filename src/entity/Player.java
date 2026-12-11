@@ -10,6 +10,7 @@ import javax.imageio.ImageIO;
 
 import main.keyhandler;
 import main.panel;
+import main.Sound;
 
 
 public class Player extends Entity {
@@ -248,14 +249,14 @@ public class Player extends Entity {
 	    		 panel.ui.showMessage = "You got a Key!";
 	    		 panel.ui.MessageOn = true;
 	    		 
-	    		 panel.PlaySE(1);
+	    		 panel.PlaySE(Sound.Cue.KEY);
 	    		 break;
 	    	 case "Doors": 
 	    		 if(KeyNum > 0) {
 	    			 panel.obj[i]=null;
 	    			 KeyNum--;
 	    			 System.out.println("Keys" + KeyNum);
-	    			 panel.PlaySE(4);
+	    			 panel.PlaySE(Sound.Cue.DOOR);
 	    			 panel.ui.showMessage = "Door Opened!";
 		    		 panel.ui.MessageOn = true;
 	    		 } else {
@@ -266,7 +267,7 @@ public class Player extends Entity {
 	    	 case "Speed Boots": 
 	    		 speed = 6;
 	    		 panel.obj[i]=null;
-	    		 panel.PlaySE(3);
+	    		 panel.PlaySE(Sound.Cue.BOOTS);
 	    		 panel.ui.showMessage = "Speed Increased!!";
 	    		 panel.ui.MessageOn = true;
 	    		 break;
@@ -275,7 +276,7 @@ public class Player extends Entity {
 	    	     panel.ui.GameEnd = true;
 	    		 
 	    	     panel.StopMusic();
-	    	     panel.PlaySE(2);
+	    	     panel.PlaySE(Sound.Cue.TREASURE);
 	    	     
 	    		 break;
 	    		 }

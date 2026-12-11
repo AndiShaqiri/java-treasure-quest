@@ -32,7 +32,7 @@ sh build.sh
 java -jar build/java-treasure-quest.jar
 ```
 
-The JAR includes the maps, sprites, tiles, and sounds. To run from an IDE instead, mark `src` as a source folder and `res` as a resource folder, then run `main.Main`.
+The JAR includes the maps, sprites, and tiles. An original 8-bit-style score and all four effects are synthesized in Java, so there are no audio downloads or external sound files. To run from an IDE instead, mark `src` as a source folder and `res` as a resource folder, then run `main.Main`.
 
 ## Controls
 
@@ -47,7 +47,7 @@ Walk into a key or boots to pick them up. Each locked door costs one key. Reach 
 
 ## Project layout
 
-- `src/main/`: window, game loop, input, collisions, sound, and HUD
+- `src/main/`: window, game loop, input, collisions, audio, and HUD. Edit the notes in `RetroScore.java` to change the soundtrack and effects.
 - `src/entity/` and `src/object/`: player movement and interactive objects
 - `src/tiles/` and `res/`: tile rendering, map data, images, and audio
 
